@@ -6,7 +6,6 @@ title = "Alan Turing"
 description="\"*to develop the skill of correct thinking is in the first place to learn what you have to disregard. In order to go on, you have to know what to leave out.*\" \n -Kurt Gödel"
 default_language = "en"
 
-highlight_theme = "solarized-light"
 generate_feeds = true
 feed_filenames = ["atom.xml"]
 feed_limit = 20
@@ -55,7 +54,6 @@ term = "pathname"
 [extra.font_awesome]
 kit = "e307e34624"
 
-[markdown]
-# Whether to do syntax highlighting
-# Theme can be customised by setting the `highlight_theme` variable to a theme supported by Gutenberg
-highlight_code = true
+[markdown.highlighting]
+dark_theme = "solarized-dark"
+light_theme = "solarized-light"
