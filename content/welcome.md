@@ -76,17 +76,17 @@ We have them!
 ---
 
 ## BlockQuotes
-{% quote(author="Noam Chomsky") %}Language is a process of free creation; its laws and principles are fixed, but the manner in which the principles of generation are used is free and infinitely varied. Even the interpretation and use of words involves a process of free creation.
-{% end %}
+{% <quote author="Noam Chomsky"> %}Language is a process of free creation; its laws and principles are fixed, but the manner in which the principles of generation are used is free and infinitely varied. Even the interpretation and use of words involves a process of free creation.
+{% </quote> %}
 
 ## Youtube
 
-with `yt(id="the_id_here")`
-{{ yt(id="ogEjvM-v_-s") }}
+with `<yt id="the_id_here" />`
+{{ <yt id="ogEjvM-v_-s" /> }}
 
 ## Vimeo
-with `vm(id="id_here")`
-{{ vm(id="115189988") }}
+with `<vm id="id_here" />`
+{{ <vm id="115189988" /> }}
 
 ## Links
 

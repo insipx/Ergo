@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% import "macros.html" as macros %}
 
 {% block content %}
 <nav>{% include "languages.html" %}</nav>
@@ -10,8 +9,8 @@
       <a href="{{ base_url }}" style="background-image: url({{config.base_url}}/img/{{config.extra.profile}})"></a>
   </figure>
   <h2 class="site_title">{{config.title}}</h2>
-  <div>{{ config.description | as_str | markdown(inline=true) | safe }}</div>
-  {{ macros::social_list(classes="header_list", bsize="small") }}
+  <div>{{ config.description | str | markdown(inline=true) | safe }}</div>
+  {{ <social_list classes="header_list" bsize="small" /> }}
   {% endblock header %}
 </header>
 
@@ -21,15 +20,15 @@
         <h1 class="article_title" >
             <a href="{{page.permalink}}"  id="article_link" >{{page.title}}</a>
         </h1>
-            {{ macros::frontmatter(
-                  classes="",
-                  date=page.date | default(value=""),
-                  word_count=page.word_count,
-                  read_time=page.reading_time
-            ) }}
-            <p class="article_content">{{ page.summary | default(value=page.content | striptags | truncate) | safe }}</p>
+        {{ <frontmatter
+            classes=""
+            date={page.date | default(value="")}
+            word_count={page.word_count}
+            read_time={page.reading_time}
+        /> }}
+        <p class="article_content">{{ page.summary | default(value=page.content | striptags | truncate(length=255)) | safe }}</p>
         <a class="button small" href="{{page.permalink}}">Continue Reading →</a>
-      </article>
+    </article>
     {% endfor %}
 </section>
 {% endblock content %}
@@ -38,11 +37,11 @@
 {% block pagination %}
 <nav class="pagination">
     {% if paginator.previous %}
-    <span class="prev" ><a rel="prev" href="{{paginator.previous}}" class="button medium font_faint">← prev</a></span>
+    <span class="prev"><a rel="prev" href="{{paginator.previous}}" class="button medium font_faint">← prev</a></span>
     {% endif %}
 
     {% if paginator.next %}
-    <span class="next" ><a rel="next" href="{{paginator.next}}" class="button medium font_faint">next →</a></span>
+    <span class="next"><a rel="next" href="{{paginator.next}}" class="button medium font_faint">next →</a></span>
     {% endif %}
 </nav>
 {% endblock pagination %}

@@ -1,16 +1,14 @@
-{% import "macros.html" as macros %}
-
 {% block language_selector %}
 {% if config.languages | length %}
 <div id="languageSelector">
     <ul>
-        {% set defpath = current_path | trim_start_matches(pat="/" ~ lang ~ "/") %}
+        {% set defpath = current_path | trim_start(pat="/" ~ lang ~ "/") %}
 
         {% for l, value in config.languages %}
         <li>
             <a href="{{get_url(path=defpath, lang=l)}}">
             {% if config.extra.country_flags %}
-                {{ macros::country_flag(language=l) }}
+                {{ <country_flag language={l} /> }}
             {% else %}
                 {{ l }}
             {% endif %}

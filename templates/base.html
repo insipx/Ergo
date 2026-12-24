@@ -1,4 +1,3 @@
-{% import "macros.html" as macros %}
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -7,7 +6,7 @@
         <meta http-equiv="content-type" content="text/html; charset=utf-8">
 
         <!-- SEO -->
-        {% if page.title %}
+        {% if page and page.title %}
         <title> {{ page.title }} | {{ config.title }} </title>
         {% else %}
         <title> {{ config.title }} </title>
@@ -34,7 +33,7 @@
 
         {% block rss %}
         {% if config.generate_feeds %}
-        <link rel="alternate" type="{{ macros::feed_mimetype(feed_filename=config.feed_filenames[0]) }}" title="{{ config.title }} RSS" href="{{ get_url(path=config.feed_filenames[0], trailing_slash=false) }}">
+        <link rel="alternate" type="{{ <feed_mimetype feed_filename={config.feed_filenames[0]} /> }}" title="{{ config.title }} RSS" href="{{ get_url(path=config.feed_filenames[0], trailing_slash=false) }}">
         {% endif %}
         {% endblock rss %}
     </head>
@@ -48,9 +47,9 @@
       <footer>
         {% block footer %}
           {% set base_url = get_url(path="/", lang=lang) %}
-          {{ macros::mini_logo(classes="", title=config.title, siteurl=base_url, logourl=config.extra.profile) }}
-          {{ macros::social_list(classes="foot_list", bsize="extra_small") }}
-          {{ macros::theme_selector(themes=config.extra.color_themes) }}
+          {{ <mini_logo classes="" title={config.title} siteurl={base_url} logourl={config.extra.profile} /> }}
+          {{ <social_list classes="foot_list" bsize="extra_small" /> }}
+          {{ <theme_selector themes={config.extra.color_themes} /> }}
         {% endblock footer %}
       </footer>
     </body>
