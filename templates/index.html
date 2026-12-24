@@ -26,7 +26,13 @@
             word_count={page.word_count}
             read_time={page.reading_time}
         /> }}
-        <p class="article_content">{{ page.summary | default(value=page.content | striptags | truncate(length=255)) | safe }}</p>
+        <p class="article_content">
+            {% if page.summary %}
+                {{ page.summary | safe }}
+            {% else %}
+                {{ page.content | striptags | truncate(length=255) | safe }}
+            {% endif %}
+        </p>
         <a class="button small" href="{{page.permalink}}">Continue Reading →</a>
     </article>
     {% endfor %}
