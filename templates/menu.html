@@ -1,5 +1,3 @@
-{% import "macros.html" as macros %}
-
 {% block menu %}
 <input type="checkbox" id="openSidebarMenu" class="openSidebarMenu">
 <label class="menu cross menu--1" for="openSidebarMenu">
@@ -15,11 +13,11 @@
     <div class="menu_wrapper">
         <ul class="sidebarMenuInner">
             <li>
-                <a href="{{ config.base_url }}" >{{ config.title }}</a>
-                <div class="menu_div" ></div>
+                <a href="{{ config.base_url }}">{{ config.title }}</a>
+                <div class="menu_div"></div>
             </li>
             {% include "partials/menu-extra.html" %}
-            {{ macros::social_common(classes="", icon_class="fab") }}
+            {{ <social_common classes="" icon_class="fab" config={config} /> }}
         </ul>
     </div>
 </div>
