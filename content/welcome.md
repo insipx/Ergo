@@ -8,6 +8,8 @@ This is a small example post of stuff you can do with the `ergo` theme.
 We'll try to represent all possible markdown and shortcode combinations here
 so you can develop easily.
 
+<!-- more -->
+
 ## Here's some lists
 
 - let's list some stuff
