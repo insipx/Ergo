@@ -41,6 +41,7 @@
 
 
 {% block pagination %}
+{% if paginator %}
 <nav class="pagination">
     {% if paginator.previous %}
     <span class="prev"><a rel="prev" href="{{paginator.previous}}" class="button medium font_faint">← prev</a></span>
@@ -50,4 +51,5 @@
     <span class="next"><a rel="next" href="{{paginator.next}}" class="button medium font_faint">next →</a></span>
     {% endif %}
 </nav>
+{% endif %}
 {% endblock pagination %}
