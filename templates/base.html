@@ -48,7 +48,7 @@
         {% block footer %}
           {% set base_url = get_url(path="/", lang=lang) %}
           {{ <mini_logo classes="" title={config.title} siteurl={base_url} logourl={config.extra.profile} /> }}
-          {{ <social_list classes="foot_list" bsize="extra_small" /> }}
+          {{ <social_list classes="foot_list" bsize="extra_small" config={config} /> }}
           {{ <theme_selector themes={config.extra.color_themes} /> }}
         {% endblock footer %}
       </footer>

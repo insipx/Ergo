@@ -10,7 +10,7 @@
   </figure>
   <h2 class="site_title">{{config.title}}</h2>
   <div>{{ config.description | str | markdown(inline=true) | safe }}</div>
-  {{ <social_list classes="header_list" bsize="small" /> }}
+  {{ <social_list classes="header_list" bsize="small" config={config} /> }}
   {% endblock header %}
 </header>
 

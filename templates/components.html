@@ -49,9 +49,9 @@
 {% endcomponent social_common %}
 
 <!-- classes=any extra styling, bsize=buttonsize -->
-{% component social_list(classes, bsize) %}
+{% component social_list(classes, bsize, config) %}
 <ul class="social_list {{classes}}">
-    <!-- FIXME -->
+    {{ <social_common classes={"button " ~ bsize ~ " font_faint"} icon_class="fab" config={config} /> }}
 </ul>
 {% endcomponent social_list %}
 
